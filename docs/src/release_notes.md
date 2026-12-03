@@ -5,12 +5,16 @@ CurrentModule = NemoMod
 
 This page highlights key changes in NEMO since its initial public release. For a full history of NEMO releases, including the code for each version, see the [Releases page on NEMO's GitHub site](https://github.com/sei-international/NemoMod.jl/releases).
 
+## Version 2.7
+
+  * **Miscellaneous enhancements:** Added logic in [`calculatescenario`](@ref) to ignore a default value of 0 for [`MinimumUtilization`](@ref MinimumUtilization). This improves performance without changing calculation results.
+
 ## Version 2.6
 
   * **Enhanced annual fuel price variables:** To improve clarity, replaced the `vfuelpricenodalannual` and `vfuelpriceannual` variables with four variables that differentiate between prices received by producers and prices paid by consumers:
     * [`vfuelpricenodalannualreceived`](@ref vfuelpricenodalannualreceived) - the average price of a [fuel](@ref fuel) received by producers of the fuel at a transmission network [node](@ref node) in a [year](@ref year). Available for fuels that are involved in transmission modeling. NEMO averages over the time slices in the year, weighting each slice's price by its production.
     * [`vfuelpricenodalannualpaid`](@ref vfuelpricenodalannualpaid) - the average price of a fuel paid by consumers at a transmission network node in a year. Available for fuels that are involved in transmission modeling. NEMO averages over the time slices in the year, weighting each slice's price by its consumption (including demand by final consumers and use for producing other fuels).
-    * [`vfuelpriceannualreceived`](@ref vfuelpriceannualreceived) - the average price of a fuel received by producers of the fuel in a [region](@ref region) and year. Available for all fuels. For time-sliced fuels, NEMO averages over the time slices in the year, weighting each slice's price by its production. For fuels involved in transmission modeling, the averaging operation covers prices and production at all transmission network [nodes](@ref node) in the region.
+    * [`vfuelpriceannualreceived`](@ref vfuelpriceannualreceived) - the average price of a fuel received by producers of the fuel in a [region](@ref region) and year. Available for all fuels. For time-sliced fuels, NEMO averages over the time slices in the year, weighting each slice's price by its production. For fuels involved in transmission modeling, the averaging operation covers prices and production at all transmission network nodes in the region.
     * [`vfuelpriceannualpaid`](@ref vfuelpriceannualpaid) - the average price of a fuel paid by consumers in a region and year. Available for all fuels. For time-sliced fuels, NEMO averages over the time slices in the year, weighting each slice's price by its consumption (including demand by final consumers and use for producing other fuels). For fuels involved in transmission modeling, the averaging operation covers prices and consumption at all transmission network nodes in the region.
 
 ## Version 2.5

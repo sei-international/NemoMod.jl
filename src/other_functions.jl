@@ -24,6 +24,7 @@ julia> logmsg("Test message", false, DateTime(2020))
 function logmsg(msg::String, suppress=false, dtm=now()::DateTime)
     suppress && return
     println(stdout, Dates.format(dtm, @dateformat_str "YYYY-dd-u HH:MM:SS.sss ") * msg)
+    flush(stdout)  # Ensure immediate output if stdout is buffered
 end  # logmsg(msg::String)
 
 """

@@ -1035,8 +1035,9 @@ function createviewwithdefaults(db::SQLite.DB, tables::Array{String,1})
                 defaultval = defaultqry[!, :val][1]
 
                 # Some special handling here to avoid creating large views where they're not necessary, given NEMO's logic
-                if (t == "OutputActivityRatio" || t == "InputActivityRatio") && defaultval == 0.0
+                if in(t, ("OutputActivityRatio", "InputActivityRatio", "MinimumUtilization")) && defaultval == 0.0
                     # OutputActivityRatio and InputActivityRatio are only used when != 0, so can ignore a default value of 0
+                    # MinimumUtilization is only relevant when > 0
                     hasdefault = false
                 else
                     hasdefault = true
